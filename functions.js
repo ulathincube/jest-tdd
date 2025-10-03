@@ -11,4 +11,11 @@ function reverse(string) {
   return reversedStringArray.join('');
 }
 
-export { capitalize, reverse };
+const calculator = {
+  add: (a, b) => a + b,
+  subtract: (a, b) => a - b,
+  multiply: (a, b) => a * b,
+  divide: (a, b) => a / b,
+};
+
+export { capitalize, reverse, calculator };
