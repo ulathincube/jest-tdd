@@ -18,4 +18,41 @@ const calculator = {
   divide: (a, b) => a / b,
 };
 
-export { capitalize, reverse, calculator };
+function caesarCypher(string, key) {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+
+  const alphabetKeys = alphabet.split('');
+  const keys = alphabetKeys.map(value => [value]);
+
+  for (let i = 0; i < keys.length; i++) {
+    let cipherIndex = i + key;
+
+    if (cipherIndex >= keys.length) {
+      cipherIndex = cipherIndex % keys.length;
+    }
+
+    console.log(cipherIndex);
+    const [cipher] = keys[cipherIndex];
+
+    keys[i].push(cipher);
+  }
+
+  const stringArray = string.split('');
+
+  const result = [];
+
+  for (let j = 0; j < string.length; j++) {
+    const letter = string[j];
+
+    const letterIndexInAlphabet = alphabetKeys.indexOf(letter);
+
+    const [, cipher] = keys[letterIndexInAlphabet];
+    result.push(cipher);
+  }
+
+  return result.join('');
+}
+
+console.log(caesarCypher('abc', 3));
+
+export { capitalize, reverse, calculator, caesarCypher };

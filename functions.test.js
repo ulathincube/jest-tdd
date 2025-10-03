@@ -1,11 +1,15 @@
-import { capitalize, reverse, calculator } from './functions';
+import { capitalize, reverse, calculator, caesarCypher } from './functions';
 
-test('capitalize', () => {
-  expect(capitalize('word')).toBe('Word');
+describe('capitalize', () => {
+  it('capitalize', () => {
+    expect(capitalize('word')).toBe('Word');
+  });
 });
 
-test('reverse', () => {
-  expect(reverse('word')).toBe('drow');
+describe('reverse', () => {
+  it('reverse', () => {
+    expect(reverse('word')).toBe('drow');
+  });
 });
 
 describe('calculator', () => {
@@ -27,5 +31,11 @@ describe('calculator', () => {
 
   it('divide', () => {
     expect(calculator.divide(6, 3)).toBe(2);
+  });
+});
+
+describe('caesar cypher', () => {
+  it('caesars cypher', () => {
+    expect(caesarCypher('xyz', 3)).toBe('abc');
   });
 });
