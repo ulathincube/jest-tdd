@@ -31,7 +31,6 @@ function caesarCypher(string, key) {
       cipherIndex = cipherIndex % keys.length;
     }
 
-    console.log(cipherIndex);
     const [cipher] = keys[cipherIndex];
 
     keys[i].push(cipher);
@@ -42,11 +41,17 @@ function caesarCypher(string, key) {
   const result = [];
 
   for (let j = 0; j < string.length; j++) {
-    const letter = string[j];
+    const letter = stringArray[j];
 
-    const letterIndexInAlphabet = alphabetKeys.indexOf(letter);
+    const letterIndexInAlphabet = alphabetKeys.indexOf(letter.toLowerCase());
 
-    const [, cipher] = keys[letterIndexInAlphabet];
+    console.log(letterIndexInAlphabet, letter);
+
+    let [, cipher] = keys[letterIndexInAlphabet];
+
+    if (letter.toLowerCase() !== letter) {
+      cipher = cipher.toUpperCase();
+    }
     result.push(cipher);
   }
 

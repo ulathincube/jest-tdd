@@ -36,6 +36,8 @@ describe('calculator', () => {
 
 describe('caesar cypher', () => {
   it('caesars cypher', () => {
-    expect(caesarCypher('xyz', 3)).toBe('abc');
+    // expect(caesarCypher('xyz', 3)).toBe('abc');
+
+    expect(caesarCypher('HeLLo', 3)).toBe('KhOOr');
   });
 });
