@@ -61,6 +61,20 @@ function caesarCypher(string, key) {
   return result.join('');
 }
 
-console.log(caesarCypher('abc', 3));
+function analyzeArray(array) {
+  const average =
+    array.reduce((accumulator, current) => accumulator + current, 0) /
+    array.length;
 
-export { capitalize, reverse, calculator, caesarCypher };
+  const min = Math.min(...array);
+  const max = Math.max(...array);
+
+  return {
+    average,
+    min,
+    max,
+    length: array.length,
+  };
+}
+
+export { capitalize, reverse, calculator, caesarCypher, analyzeArray };
