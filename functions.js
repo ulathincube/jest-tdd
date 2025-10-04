@@ -45,7 +45,10 @@ function caesarCypher(string, key) {
 
     const letterIndexInAlphabet = alphabetKeys.indexOf(letter.toLowerCase());
 
-    console.log(letterIndexInAlphabet, letter);
+    if (letterIndexInAlphabet === -1) {
+      result.push(letter);
+      continue;
+    }
 
     let [, cipher] = keys[letterIndexInAlphabet];
 

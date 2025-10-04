@@ -35,9 +35,15 @@ describe('calculator', () => {
 });
 
 describe('caesar cypher', () => {
-  it('caesars cypher', () => {
-    // expect(caesarCypher('xyz', 3)).toBe('abc');
+  it('encrypts text', () => {
+    expect(caesarCypher('xyz', 3)).toBe('abc');
+  });
 
+  it('maintains uppercase state', () => {
     expect(caesarCypher('HeLLo', 3)).toBe('KhOOr');
+  });
+
+  it('respects special characters', () => {
+    expect(caesarCypher('Hello, World!', 3)).toBe('Khoor, Zruog!');
   });
 });
